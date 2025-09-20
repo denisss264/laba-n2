@@ -1,0 +1,45 @@
+﻿<Window x:Class=»GeometryDrawer.MainWindow»
+        Xmlns=»http://schemas.microsoft.com/winfx/2006/xaml/presentation»
+        Xmlns:x=»http://schemas.microsoft.com/winfx/2006/xaml»
+        Title=»Геометрические фигуры» Height=»600» Width=»800»>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height=»Auto»/>
+                <RowDefinition Height=»Auto»/>
+                    <RowDefinition Height=»*»/>
+        </Grid.RowDefinitions>
+
+        <! —Верхняя панель с тремя кнопками на всю ширину 
+        <UniformGrid Grid.Row=»0» Rows=»1» Columns=»3» Margin=»5»>
+            <Button Content=»Произвольный треугольник» Click=»CreateTriangle_Click» 
+                    Margin=»2» Height=»35» FontSize=»12»/>
+                <Button Content=»Произвольный прямоугольник» Click=»CreateRectangle_Click» 
+                    Margin=»2» Height=»35» FontSize=»12»/>
+                    <Button Content=»Квадрат» Click=»CreateSquare_Click» 
+                    Margin=»2» Height=»35» FontSize=»12»/>
+        </UniformGrid>
+
+        <! —Панель с ползунками 
+        <StackPanel Grid.Row=»1» Orientation=»Horizontal» HorizontalAlignment=»Center» Margin=»10»>
+            <StackPanel Margin=»0,0,20,0»>
+                <TextBlock Text=»Сдвиг по X:» Margin=»0,0,0,2»/>
+                <Slider x:Name=»shiftXSlider» Minimum=»-200» Maximum=»200» Value=»0» 
+                        Width=»150» TickFrequency=»10» IsSnapToTickEnabled=»True»/>
+                <TextBlock Text=»0» HorizontalAlignment=»Center»/>
+            </StackPanel>
+            
+            <StackPanel>
+                <TextBlock Text=»Сдвиг по Y:» Margin=»0,0,0,2»/>
+                <Slider x:Name=»shiftYSlider» Minimum=»-200» Maximum=»200» Value=»0» 
+                        Width=»150» TickFrequency=»10» IsSnapToTickEnabled=»True»/>
+                <TextBlock Text=»0» HorizontalAlignment=»Center»/>
+            </StackPanel>
+            
+            <Button Content=»Применить сдвиг» Click=»ApplyShift_Click» 
+                    Margin=»20,0,0,0» Width=»100» Height=»30» VerticalAlignment=»Bottom»/>
+        </StackPanel>
+
+        <!—Холст для рисования 
+        <Canvas x:Name=»Scene» Grid.Row=»2» Margin=»10» Background=»White»/>
+    </Grid>
+</Window>
